@@ -26,6 +26,13 @@ def dungeon_records(member, catalogue):
         if match:
             counters.append({"id": key, "name": match[1], "dungeon": match[2],
                              "kills": int(stat.get("value") or 0), "updatedAt": stat.get("updatedAt")})
+    account_clears = {
+        norm(criterion["name"])
+        for challenge in member.get("legacy", {}).get("challenges", [])
+        if challenge.get("accountWide")
+        for criterion in challenge.get("criteria", [])
+        if criterion.get("completed") is True and isinstance(criterion.get("name"), str)
+    }
     result = {}
     for dungeon in catalogue:
         finals = {norm(name) for name in dungeon["finalBosses"]}
@@ -38,9 +45,6 @@ def dungeon_records(member, catalogue):
             bosses = [row for row in bosses if not any(row["kills"] == twin["kills"] and
                       row["updatedAt"] == twin["updatedAt"] for twin in twins)]
         killed = {norm(row["name"]) for row in bosses if row["kills"] > 0}
-        account_clears = {norm(criterion.get("name", "")) for challenge in member.get("legacy", {}).get("challenges", [])
-                          if challenge.get("accountWide") for criterion in challenge.get("criteria", [])
-                          if criterion.get("completed") is True}
         legacy_clear = bool(account_clears & {norm(name) for name in dungeon.get("legacyCriteria", [])})
         status = ("unavailable" if not available else "clear" if (finals and finals <= killed) or legacy_clear
                   else "partial" if killed else "none" if finals else "unknown")

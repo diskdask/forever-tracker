@@ -83,6 +83,20 @@ class ChronicleTests(unittest.TestCase):
         self.assertTrue(wetlands["legacyEvidence"])
         self.assertEqual(wetlands["bosses"], [])
 
+    def test_unnamed_completed_criterion_does_not_grant_or_block_a_clear(self):
+        criteria = [{"name": None, "completed": True}, {"completed": True}]
+        member = {"dataAvailable": True, "legacy": {"challenges": [
+            {"accountWide": True, "criteria": criteria}]}}
+
+        wetlands = dungeon_records(member, CONFIG["dungeons"])["excavation-site"]
+        self.assertFalse(wetlands["legacyEvidence"])
+        self.assertEqual(wetlands["status"], "unknown")
+
+        criteria.append({"name": "Excavation Site: Wetlands", "completed": True})
+        wetlands = dungeon_records(member, CONFIG["dungeons"])["excavation-site"]
+        self.assertTrue(wetlands["legacyEvidence"])
+        self.assertEqual(wetlands["status"], "clear")
+
     def test_history_migration_idempotence_and_stale_record(self):
         old = self.member()
         old.pop("history", None)
