@@ -72,7 +72,10 @@
       const row = document.createElement("tr");
       row.append(makeCell("td", investor.name, "partner-name"));
       row.append(makeCell("td", amount(investor.amount), "partner-amount"));
-      row.append(makeCell("td", statusLabels[investor.status], "partner-status status-" + investor.status));
+      const statusCell = document.createElement("td");
+      statusCell.className = "partner-status";
+      statusCell.append(makeCell("span", statusLabels[investor.status], "status-pill status-" + investor.status));
+      row.append(statusCell);
       body.append(row);
     });
 
