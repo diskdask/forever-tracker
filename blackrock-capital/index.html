@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="gate.js" defer></script>
+  <script src="investors.js" defer></script>
 </head>
 <body>
   <section class="access-gate" id="access-gate" aria-labelledby="gate-title">
@@ -57,6 +58,7 @@
       <nav class="site-nav" aria-label="Page sections">
         <a href="#strategy">Strategy</a>
         <a href="#terms">Terms</a>
+        <a href="#ledger">Ledger</a>
         <a href="#team">Leadership</a>
       </nav>
       <span class="realm-label"><span class="status-dot"></span> EU PVP · HORDE</span>
@@ -74,14 +76,14 @@
         </div>
       </div>
       <aside class="round-card" aria-label="Round one funding snapshot">
-        <div class="round-card-top"><span>ROUND 1</span><span class="round-status"><i></i> OPEN THROUGH DEC 7</span></div>
-        <p class="round-card-label">Expected commitments</p>
-        <div class="round-amount"><strong>230</strong><span>gold</span></div>
-        <div class="progress-track" role="img" aria-label="46 percent of the 500 gold target in expected commitments">
-          <span class="progress-fill"></span>
+        <div class="round-card-top"><span>ROUND 1</span><span class="round-status" id="round-status"><i></i> LEDGER LOADING</span></div>
+        <p class="round-card-label">Gold received</p>
+        <div class="round-amount"><strong id="received-gold">—</strong><span>gold</span></div>
+        <div class="progress-track" id="progress-track" role="img" aria-label="Loading partner ledger">
+          <span class="progress-fill" id="progress-fill"></span>
         </div>
-        <div class="progress-labels"><span>46% of target</span><span>500 gold target</span></div>
-        <p class="round-footnote">Expected, not yet confirmed · Snapshot as of Dec 3, 2026</p>
+        <div class="progress-labels"><span id="progress-percent">—</span><span>500 gold target</span></div>
+        <p class="round-footnote" id="round-footnote">Loading the partner ledger.</p>
         <div class="round-card-rule"></div>
         <div class="round-deadline"><span>PARTNER WINDOW</span><strong>Closes December 7, 2026</strong></div>
       </aside>
@@ -147,6 +149,26 @@
       </div>
       <div class="allocation-labels"><p><strong>95%</strong><span>Trade goods</span></p><p><strong>5%</strong><span>Consumables</span></p></div>
       <p class="allocation-note">* Terms and conditions will apply to any new re-investment at the end of the term.</p>
+    </section>
+
+    <section class="investor-section" id="ledger" aria-labelledby="ledger-title">
+      <div class="section-intro">
+        <div><p class="eyebrow section-kicker">PARTNER REGISTER · ROUND 1</p><h2 id="ledger-title">Capital<br><em>on record.</em></h2></div>
+        <p>Investor names and amounts from the current partner ledger. Received, confirmed, and expected amounts are tracked separately.</p>
+      </div>
+      <div class="ledger-summary" aria-label="Totals by contribution status">
+        <article class="ledger-stat ledger-stat-received"><span>RECEIVED</span><strong id="received-total">—</strong><small id="received-count">Loading entries</small></article>
+        <article class="ledger-stat"><span>CONFIRMED</span><strong id="confirmed-total">—</strong><small id="confirmed-count">Loading entries</small></article>
+        <article class="ledger-stat"><span>EXPECTED</span><strong id="expected-total">—</strong><small id="expected-count">Loading entries</small></article>
+        <article class="ledger-stat ledger-stat-total"><span>TOTAL LISTED</span><strong id="ledger-total">—</strong><small id="ledger-count">Loading entries</small></article>
+      </div>
+      <div class="ledger-table-wrap">
+        <table class="ledger-table">
+          <thead><tr><th scope="col">PARTNER</th><th scope="col">AMOUNT</th><th scope="col">STATUS</th></tr></thead>
+          <tbody id="investor-rows"><tr><td colspan="3" class="ledger-loading">Loading partner entries…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="ledger-note" id="ledger-note">All amounts are in-game gold. Statuses follow the supplied partner ledger.</p>
     </section>
 
     <section class="leadership-section" id="team" aria-labelledby="team-title">

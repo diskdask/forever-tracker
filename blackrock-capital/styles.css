@@ -391,3 +391,87 @@ body { background: #eff0f1; }
   .hero h1 { font-size: clamp(43px, 10.5vw, 58px); }
   .section-intro h2, .allocation-heading h2, .terms-heading h2, .closing-note h2 { letter-spacing: -.045em; }
 }
+
+.investor-section {
+  padding: clamp(62px, 8vw, 108px) clamp(22px, 9.5vw, 150px);
+  background: #eff0f1;
+}
+.investor-section .section-intro { margin-bottom: 32px; }
+.ledger-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin-bottom: 28px;
+  border: 1px solid #cfd3d6;
+  background: #cfd3d6;
+}
+.ledger-stat {
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px 18px;
+  background: #f7f8f8;
+}
+.ledger-stat > span {
+  color: #707881;
+  font: 500 9px var(--mono);
+  letter-spacing: .12em;
+}
+.ledger-stat strong {
+  color: #17191c;
+  font: 500 clamp(22px, 3vw, 31px)/1.1 var(--mono);
+  letter-spacing: -.07em;
+  font-variant-numeric: tabular-nums;
+}
+.ledger-stat small {
+  color: #858c94;
+  font: 400 9px var(--mono);
+}
+.ledger-stat-received strong { color: #bd3438; }
+.ledger-stat-total { background: #17191c; }
+.ledger-stat-total > span, .ledger-stat-total small { color: #a1a7ad; }
+.ledger-stat-total strong { color: #f1f2f3; }
+.ledger-table-wrap { overflow-x: auto; border: 1px solid #cfd3d6; background: #f8f9f9; }
+.ledger-table {
+  width: 100%;
+  min-width: 500px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.ledger-table thead { color: #c8cbd0; background: #17191c; }
+.ledger-table th {
+  height: 43px;
+  padding: 0 18px;
+  font: 500 9px var(--mono);
+  letter-spacing: .1em;
+}
+.ledger-table th:nth-child(2), .ledger-table td:nth-child(2) { text-align: right; }
+.ledger-table tbody tr { border-top: 1px solid #e0e2e4; }
+.ledger-table tbody tr:hover { background: #eef0f1; }
+.ledger-table td { height: 49px; padding: 9px 18px; color: #3e454d; font-size: 12px; }
+.ledger-table .partner-name { color: #1d2024; font-weight: 600; }
+.ledger-table .partner-amount { color: #22262b; font: 500 11px var(--mono); font-variant-numeric: tabular-nums; }
+.ledger-table .partner-status {
+  width: 150px;
+  font: 500 9px var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.status-received { color: #b62d33 !important; }
+.status-confirmed { color: #515a64 !important; }
+.status-expected { color: #828b94 !important; }
+.ledger-table .ledger-loading { height: 74px; color: #818992; text-align: center; }
+.ledger-note { margin: 13px 0 0; color: #7d858e; font: 400 9px/1.6 var(--mono); }
+
+@media (max-width: 820px) {
+  .investor-section { padding-right: 7vw; padding-left: 7vw; }
+  .ledger-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .investor-section { padding: 61px 22px; }
+  .ledger-stat { min-height: 96px; padding: 13px; }
+  .ledger-stat strong { font-size: 22px; }
+  .ledger-table th, .ledger-table td { padding-right: 12px; padding-left: 12px; }
+  .ledger-table .partner-status { width: 112px; }
+}

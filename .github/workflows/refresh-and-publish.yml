@@ -61,6 +61,7 @@ jobs:
           cp index.html styles.css app.js chronicle.js data.json favicon.svg "$RUNNER_TEMP/diskdask-site/"
           cp assets/diskdask-logo.png "$RUNNER_TEMP/diskdask-site/assets/"
           cp -R blackrock-capital/. "$RUNNER_TEMP/diskdask-site/blackrock-capital/"
+          cp investments.csv "$RUNNER_TEMP/diskdask-site/blackrock-capital/investments.csv"
 
       - name: Upload the Pages artifact
         uses: actions/upload-pages-artifact@v5
